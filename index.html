@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rocky: Falling Sand Puzzle for iPhone, iPad &amp; Mac</title>
-  <meta name="description" content="Drop blocks. Melt sand. Find your flow. Build colorful cascades through 20 missions, then chase your best in Endless. Play offline on iPhone, iPad, and Mac.">
+  <title>Rocky: Falling Sand Puzzle for iPhone, iPad, Mac &amp; Apple Vision Pro</title>
+  <meta name="description" content="Drop blocks, melt sand and set off cascades. Play 20 missions or chase a high score in Endless on iPhone, iPad, Mac and Apple Vision Pro.">
   <link rel="canonical" href="https://fal3.github.io/rocky-support/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rocky">
@@ -26,8 +26,8 @@
     "name": "Rocky: Falling Sand Puzzle",
     "alternateName": "Rocky: Falling Sand",
     "genre": ["Puzzle", "Casual"],
-    "gamePlatform": ["iOS", "iPadOS", "macOS"],
-    "operatingSystem": "iOS, iPadOS, macOS",
+    "gamePlatform": ["iOS", "iPadOS", "macOS", "visionOS"],
+    "operatingSystem": "iOS, iPadOS, macOS, visionOS",
     "applicationCategory": "GameApplication",
     "author": { "@type": "Person", "name": "Alexander Fallah" },
     "datePublished": "2026-07-22",
@@ -39,43 +39,82 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --accent: #d76338; }
-    body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
-    h1, h2 { line-height: 1.2; }
-    a { color: var(--accent); }
-    .card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 16px; padding: 20px; margin: 24px 0; }
-    .hero { text-align: center; padding-bottom: 8px; }
-    .hero h1 { font-size: 2.1rem; margin-bottom: 6px; }
-    .tagline { font-size: 1.15rem; margin-top: 0; }
-    .store-badge { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      font-weight: 600; padding: 12px 26px; border-radius: 999px; margin: 14px 0 4px; }
-    .store-badge:hover { filter: brightness(1.08); }
-    .platforms { font-size: .9rem; opacity: .75; margin-top: 8px; }
-    .shots { display: flex; gap: 12px; justify-content: center; margin: 30px 0 8px; }
-    .shots img { width: 31%; max-width: 210px; height: auto; border-radius: 14px;
-      border: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
-    ul.features { padding-left: 1.2em; }
+    :root { color-scheme: light dark; --paper: #faf8f4; --ink: #212321; --sub: #59544e;
+      --accent: #a43816; --button: #ae3d19; --rule: #d9d6ce; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #121515; --ink: #f8f6f0; --sub: #c9c5bd; --accent: #ff9c75;
+        --button: #b0401d; --rule: #414441; }
+    }
+    * { box-sizing: border-box; }
+    body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink);
+      background: var(--paper); margin: 0; overflow-wrap: anywhere; }
+    main { max-width: 860px; margin: 0 auto; padding: 22px clamp(18px, 5vw, 40px) 64px; }
+    h1, h2, h3 { line-height: 1.13; letter-spacing: -.025em; }
+    h2 { margin: 2.5rem 0 .8rem; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, video:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    nav { display: flex; gap: 1.5rem; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    nav a { display: inline-block; padding: 8px 0; font-weight: 600; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); align-items: center;
+      gap: clamp(1.5rem, 5vw, 4rem); padding: 28px 0 40px; border-bottom: 1px solid var(--rule); }
+    h1 { font-size: clamp(3.6rem, 8.8vw, 5.8rem); margin: 0; letter-spacing: -.055em; }
+    h1 span { display: block; font-size: clamp(1.65rem, 4.2vw, 2.35rem); letter-spacing: -.035em; }
+    .tagline { color: var(--accent); font-weight: 700; margin: 0 0 .9rem; }
+    .store-badge { display: inline-block; background: var(--button); color: #fff; text-decoration: none;
+      font-weight: 650; padding: 12px 21px; border-radius: 999px; margin-top: 6px; }
+    .store-badge:hover { background: #843013; }
+    .platforms, figcaption { font-size: .9rem; color: var(--sub); margin-top: .75rem; }
+    figure { margin: 0; max-width: 100%; }
+    video { display: block; width: 100%; height: auto; background: #101213; border-radius: 21px;
+      box-shadow: 0 10px 24px #17133129; }
+    figcaption { text-align: center; }
+    .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 2vw, 18px); }
+    .shots img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+    .card { border: 1px solid var(--rule); border-radius: 16px; padding: 4px 22px 10px; margin: 24px 0; }
+    .card h2, .card h3 { margin-top: 1rem; }
+    ul { padding-left: 1.25em; }
+    li + li { margin-top: .35rem; }
+    @media (max-width: 685px) {
+      nav { justify-content: center; gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 24px; gap: 12px; }
+      figure { width: min(100%, 15rem); justify-self: center; }
+      .shots img { border-radius: 8px; }
+    }
   </style>
 </head>
 <body>
   <main>
+    <nav aria-label="Rocky">
+      <a href="#gameplay">Gameplay</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
     <header class="hero">
-      <h1>Rocky: Falling Sand Puzzle</h1>
-      <p class="tagline">Drop blocks. Melt sand. Find your flow.</p>
-      <a class="store-badge" href="https://apps.apple.com/us/app/rocky-falling-sand-puzzle/id6791708245">Download free on the App&nbsp;Store</a>
-      <p class="platforms">iPhone · iPad · Mac</p>
+      <div>
+        <p class="tagline">Drop blocks. Melt sand. Find your flow.</p>
+        <h1>Rocky <span>Falling Sand Puzzle</span></h1>
+        <p>Join one color from wall to wall to clear the sand. As the grains above settle, they can set off another clear.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/rocky-falling-sand-puzzle/id6791708245">Download free on the App Store</a>
+        <p class="platforms">iPhone · iPad · Mac · Apple Vision Pro</p>
+      </div>
+      <figure id="gameplay">
+        <video controls muted playsinline preload="none" width="604" height="1226"
+          aria-label="Play an eight-second Rocky cascade in Dune Valley" aria-describedby="play-description"
+          poster="assets/dune-valley.jpg">
+          <source src="assets/dune-valley.mp4" type="video/mp4">
+          <a href="assets/dune-valley.mp4">Open the gameplay clip</a>
+        </video>
+        <figcaption><span id="play-description">Red clears, then blue. A two-step chain in Dune Valley earns 5,150 points.</span><br>8 seconds · Silent · <a href="assets/dune-valley.jpg">Still frame</a></figcaption>
+      </figure>
     </header>
 
+    <h2>Find your way down the mountain</h2>
+    <p>Explore 20 missions, switch on high-contrast grain patterns or chase a personal best in Endless.</p>
     <div class="shots">
       <img src="assets/campaign-gameplay.jpg" alt="Blue Hollow campaign gameplay with a falling green block, a sand pile, and 4,250 points in Dimensional mode" loading="lazy" width="840" height="1825">
       <img src="assets/accessible-gameplay.jpg" alt="Green Ridge gameplay in a high-contrast palette with vertically striped yellow, horizontally striped cyan, and dotted white sand, a falling cyan block with its placement hint, and 5,600 points" loading="lazy" width="840" height="1825">
       <img src="assets/endless-gameplay.jpg" alt="Advanced Endless gameplay with a colorful sand pile, a falling green block, and 3,000 points" loading="lazy" width="840" height="1825">
     </div>
-
-    <p>Drop a block. Watch it crumble into flowing sand. Join one color across
-      the well to clear space and set up cascading combos. Explore 20 mountain
-      missions, then chase your best in Endless.</p>
 
     <section class="card">
       <h2>One more clear</h2>

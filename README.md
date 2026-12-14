@@ -19,6 +19,19 @@ and check the public page, images, and metadata. A clean local checkout or an
 `origin/main` tracking reference alone is not proof of a successful deployment.
 The repository's Pages workflow was verified read-only on September 8, 2026.
 
+## Dune Valley clip
+
+The eight-second silent clip is an iPhone Simulator recording from Rocky 1.2.3
+build 9. It shows the actual red-to-blue chain on level 2. To reproduce the
+run, launch the debug app with `--screen gameplay 2 --screenshot-style dimensional --screenshot-seed 5906202605`.
+The recording uses the original game speed. The status bar was cropped off
+and the video was resized and encoded as H.264. The poster is a frame from the
+same recording.
+
+Keep playback manual. The text describes the chain, and the still frame is
+available even if the browser cannot play the video. Check that the public
+MP4 supports seeking after deploying.
+
 ## Updating screenshots and copy
 
 Use captures from actual Rocky gameplay. Update image dimensions and alt text to
